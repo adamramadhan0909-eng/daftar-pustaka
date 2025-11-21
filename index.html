@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Pustaka K3 - Politeknik Ketenagakerjaan</title>
+    <style>
+        /* Reset dan variabel CSS */
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            --transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a2a3a, #2c3e50);
+            color: var(--light);
+            min-height: 100vh;
+            overflow-x: hidden;
+            perspective: 1000px;
+        }
+
+        /* Animasi latar belakang partikel */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        /* Container utama */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            transform-style: preserve-3d;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .logo {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 1.5rem;
+            background: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow);
+            transform: translateZ(50px);
+            transition: var(--transition);
+        }
+
+        .logo:hover {
+            transform: translateZ(50px) rotateY(180deg);
+        }
+
+        .logo i {
+            font-size: 3rem;
+            color: white;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            transform: translateZ(30px);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.8;
+            transform: translateZ(20px);
+        }
+
+        /* Grid daftar pustaka */
+        .bibliography-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        /* Kartu pustaka */
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            transform-style: preserve-3d;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .card:hover {
+            transform: translateY(-10px) rotateX(5deg);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .card-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--secondary);
+            opacity: 0.7;
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform: translateZ(20px);
+        }
+
+        .card-icon i {
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+            transform: translateZ(15px);
+        }
+
+        .card-details {
+            margin-bottom: 1.5rem;
+            transform: translateZ(10px);
+        }
+
+        .detail-item {
+            display: flex;
+            margin-bottom: 0.5rem;
+        }
+
+        .detail-label {
+            font-weight: bold;
+            min-width: 100px;
+            opacity: 0.8;
+        }
+
+        .card-link {
+            display: inline-block;
+            background: var(--secondary);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: var(--transition);
+            transform: translateZ(10px);
+        }
+
+        .card-link:hover {
+            background: var(--accent);
+            transform: translateZ(10px) scale(1.05);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 2rem;
+        }
+
+        .footer-text {
+            opacity: 0.7;
+        }
+
+        /* Animasi floating */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotateX(0);
+            }
+            50% {
+                transform: translateY(-10px) rotateX(5deg);
+            }
+        }
+
+        /* Efek parallax */
+        .parallax-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(52,152,219,0.05)"/></svg>') no-repeat center center;
+            background-size: cover;
+            transform: translateZ(-100px) scale(2);
+        }
+
+        /* Responsif */
+        @media (max-width: 768px) {
+            .bibliography-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+    <!-- Font Awesome untuk ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Particles.js untuk animasi partikel -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+</head>
+<body>
+    <!-- Background partikel -->
+    <div id="particles-js"></div>
+    
+    <!-- Background parallax -->
+    <div class="parallax-bg"></div>
+    
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-book"></i>
+            </div>
+            <h1>Daftar Pustaka</h1>
+            <p class="subtitle">Adam Ramadhan Sutria - 022025031</p>
+        </header>
+        
+        <main>
+            <div class="bibliography-grid" id="bibliography-container">
+                <!-- Kartu pustaka akan diisi dengan JavaScript -->
+            </div>
+        </main>
+        
+        <footer>
+            <p class="footer-text">Politeknik Ketenagakerjaan - Ordinari K3</p>
+        </footer>
+    </div>
+
+    <script>
+        // Data daftar pustaka
+        const bibliographyData = [
+            {
+                id: 1,
+                author: "Mukarromah, R.",
+                year: "2022",
+                title: "Urgensi penerapan prinsip keselamatan dan kesehatan kerja (K3) terhadap pekerja pengelola limbah industri",
+                journal: "Desentralisasi: Jurnal Ilmu Administrasi",
+                volume: "4(1)",
+                pages: "34-43",
+                url: "https://ejournal.appihi.or.id/index.php/Desentralisasi/article/download/190/351/1171",
+                icon: "fas fa-industry"
+            },
+            {
+                id: 2,
+                author: "Kuncoro, T. S., & Santoso, H. A.",
+                year: "2021",
+                title: "Analisis lingkungan, kesehatan, dan keselamatan kerja (LK3) pada proses fabrikasi dengan metode HIRARC",
+                journal: "Jurnal Teknik Industri",
+                volume: "19(2)",
+                pages: "88-97",
+                url: "https://journal.umg.ac.id/index.php/justi/article/download/2941/1772/8613",
+                icon: "fas fa-tools"
+            },
+            {
+                id: 3,
+                author: "Syafril, S.",
+                year: "2020",
+                title: "Teori dan aplikasi kesehatan dan keselamatan kerja (K3) di berbagai sektor industri",
+                journal: "Buku Referensi",
+                volume: "1",
+                pages: "1-200",
+                url: "https://repository.unja.ac.id/47961/1/Teori%20dan%20Aplikasi%20K3_FULL.pdf",
+                icon: "fas fa-book-open"
+            }
+        ];
+
+        // Fungsi untuk membuat kartu pustaka
+        function createBibliographyCard(item) {
+            return `
+                <div class="card" data-id="${item.id}">
+                    <div class="card-header">
+                        <div class="card-number">${item.id}</div>
+                        <div class="card-icon">
+                            <i class="${item.icon}"></i>
+                        </div>
+                    </div>
+                    <h3 class="card-title">${item.title}</h3>
+                    <div class="card-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Penulis:</span>
+                            <span>${item.author}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Tahun:</span>
+                            <span>${item.year}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Jurnal:</span>
+                            <span>${item.journal}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Volume:</span>
+                            <span>${item.volume}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Halaman:</span>
+                            <span>${item.pages}</span>
+                        </div>
+                    </div>
+                    <a href="${item.url}" target="_blank" class="card-link">
+                        <i class="fas fa-external-link-alt"></i> Akses Jurnal
+                    </a>
+                </div>
+            `;
+        }
+
+        // Fungsi untuk memuat daftar pustaka
+        function loadBibliography() {
+            const container = document.getElementById('bibliography-container');
+            
+            // Tambahkan kartu untuk setiap item
+            bibliographyData.forEach(item => {
+                const cardHTML = createBibliographyCard(item);
+                container.innerHTML += cardHTML;
+            });
+            
+            // Tambahkan animasi untuk setiap kartu
+            const cards = document.querySelectorAll('.card');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.2}s`;
+            });
+        }
+
+        // Inisialisasi partikel.js
+        function initParticles() {
+            particlesJS('particles-js', {
+                particles: {
+                    number: {
+                        value: 80,
+                        density: {
+                            enable: true,
+                            value_area: 800
+                        }
+                    },
+                    color: {
+                        value: "#3498db"
+                    },
+                    shape: {
+                        type: "circle",
+                        stroke: {
+                            width: 0,
+                            color: "#000000"
+                        }
+                    },
+                    opacity: {
+                        value: 0.5,
+                        random: true,
+                        anim: {
+                            enable: true,
+                            speed: 1,
+                            opacity_min: 0.1,
+                            sync: false
+                        }
+                    },
+                    size: {
+                        value: 3,
+                        random: true,
+                        anim: {
+                            enable: true,
+                            speed: 2,
+                            size_min: 0.1,
+                            sync: false
+                        }
+                    },
+                    line_linked: {
+                        enable: true,
+                        distance: 150,
+                        color: "#3498db",
+                        opacity: 0.4,
+                        width: 1
+                    },
+                    move: {
+                        enable: true,
+                        speed: 1,
+                        direction: "none",
+                        random: true,
+                        straight: false,
+                        out_mode: "out",
+                        bounce: false,
+                        attract: {
+                            enable: false,
+                            rotateX: 600,
+                            rotateY: 1200
+                        }
+                    }
+                },
+                interactivity: {
+                    detect_on: "canvas",
+                    events: {
+                        onhover: {
+                            enable: true,
+                            mode: "grab"
+                        },
+                        onclick: {
+                            enable: true,
+                            mode: "push"
+                        },
+                        resize: true
+                    },
+                    modes: {
+                        grab: {
+                            distance: 140,
+                            line_linked: {
+                                opacity: 1
+                            }
+                        },
+                        push: {
+                            particles_nb: 4
+                        }
+                    }
+                },
+                retina_detect: true
+            });
+        }
+
+        // Efek parallax pada scroll
+        function initParallax() {
+            window.addEventListener('scroll', function() {
+                const scrolled = window.pageYOffset;
+                const parallaxBg = document.querySelector('.parallax-bg');
+                parallaxBg.style.transform = `translateZ(-100px) scale(2) translateY(${scrolled * 0.5}px)`;
+            });
+        }
+
+        // Inisialisasi saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', function() {
+            loadBibliography();
+            initParticles();
+            initParallax();
+            
+            // Tambahkan efek hover 3D pada kartu
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                card.addEventListener('mousemove', function(e) {
+                    const cardRect = this.getBoundingClientRect();
+                    const cardCenterX = cardRect.left + cardRect.width / 2;
+                    const cardCenterY = cardRect.top + cardRect.height / 2;
+                    
+                    const mouseX = e.clientX - cardCenterX;
+                    const mouseY = e.clientY - cardCenterY;
+                    
+                    const rotateY = mouseX / 20;
+                    const rotateX = -mouseY / 20;
+                    
+                    this.style.transform = `translateY(-10px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(-10px) rotateX(5deg)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
